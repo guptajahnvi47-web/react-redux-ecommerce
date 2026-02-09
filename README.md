@@ -1,46 +1,138 @@
-# Getting Started with Create React App
+# E-Commerce Application
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-featured React e-commerce application built with Redux Toolkit, TypeScript, and Material-UI.
+
+## Features
+
+- ✅ User Authentication with JWT token storage
+- ✅ Product listing with category filters
+- ✅ Pagination for products
+- ✅ Shopping cart functionality
+- ✅ Checkout page with cart management
+- ✅ Responsive design with Material-UI
+- ✅ Protected routes
+- ✅ Redux state management
+
+## Tech Stack
+
+- **React 19** with TypeScript
+- **Redux Toolkit** for state management
+- **React Router** for navigation
+- **Material-UI (MUI)** for UI components
+- **Axios** for API calls
+- **DummyJSON API** for authentication and products
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/guptajahnvi47-web/ecommerce-app.git
+cd ecommerce-app
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm start
+```
+
+The application will open at `http://localhost:3000`
+
+## Usage
+
+### Login
+
+Use the following demo credentials to login:
+- **Username:** `kminchelle`
+- **Password:** `0lelplR`
+
+Or use any valid credentials from [DummyJSON Users API](https://dummyjson.com/users).
+
+### Features Overview
+
+1. **Login Page**: Authenticate using DummyJSON auth API
+2. **Home Page**: Browse products with category filters and pagination
+3. **Shopping Cart**: Add products to cart, view cart count in navbar
+4. **Checkout Page**: Review cart items, update quantities, and complete purchase
+
+## Project Structure
+
+```
+src/
+├── components/
+│   ├── Navbar.tsx          # Navigation bar with cart count
+│   └── ProtectedRoute.tsx   # Route protection component
+├── features/
+│   ├── auth/
+│   │   └── authSlice.ts     # Authentication state management
+│   ├── products/
+│   │   └── productsSlice.ts # Products state management
+│   └── cart/
+│       └── cartSlice.ts     # Cart state management
+├── pages/
+│   ├── LoginPage.tsx        # Login page
+│   ├── HomePage.tsx         # Products listing page
+│   └── CheckoutPage.tsx     # Checkout page
+├── store.ts                 # Redux store configuration
+└── App.tsx                  # Main app component with routing
+```
+
+## API Integration
+
+- **Authentication**: `https://dummyjson.com/auth/login`
+- **Products**: `https://dummyjson.com/products`
+- **Categories**: `https://dummyjson.com/products/categories`
+
+## Implementation Details
+
+### State Management
+
+The application uses Redux Toolkit with three main slices:
+- **Auth Slice**: Manages user authentication, token storage, and login/logout
+- **Products Slice**: Handles product fetching, filtering, and pagination
+- **Cart Slice**: Manages cart items, quantities, and cart operations
+
+### Authentication Flow
+
+1. User enters credentials on login page
+2. API call to DummyJSON auth endpoint
+3. JWT token and user data stored in localStorage
+4. Protected routes check for token presence
+5. Logout clears token and redirects to login
+
+### Cart Functionality
+
+- Add products to cart from home page
+- Cart count displayed in navbar badge
+- Update quantities on checkout page
+- Remove items from cart
+- Calculate total price dynamically
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Start development server
+- `npm build` - Build for production
+- `npm test` - Run tests
+- `npm eject` - Eject from Create React App
 
-### `npm start`
+## Notes
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- JWT tokens are stored in localStorage
+- Cart state is managed in Redux (not persisted)
+- Product images are loaded from DummyJSON API
+- All API calls use DummyJSON public endpoints
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## License
 
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+This project was created as an interview assessment task.

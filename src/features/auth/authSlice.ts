@@ -15,11 +15,18 @@ export interface AuthState {
 }
 
 const TOKEN_KEY = 'ecommerce_jwt';
+const USER_KEY = 'ecommerce_user';
+
+const getStoredUser = (): User | null => {
+  const stored = localStorage.getItem(USER_KEY);
+  return stored ? JSON.parse(stored) : null;
+};
 
 const initialToken = localStorage.getItem(TOKEN_KEY);
+const initialUser = getStoredUser();
 
 const initialState: AuthState = {
-  user: null,
+  user: initialUser,
   token: initialToken,
   loading: false,
   error: null,
@@ -40,6 +47,7 @@ export const login = createAsyncThunk(
 
       const { token, ...user } = response.data;
       localStorage.setItem(TOKEN_KEY, token);
+      localStorage.setItem(USER_KEY, JSON.stringify(user));
       return { user, token };
     } catch (error: any) {
       const message =
@@ -51,6 +59,7 @@ export const login = createAsyncThunk(
 
 export const logout = createAsyncThunk('auth/logout', async () => {
   localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
 });
 
 const authSlice = createSlice({
